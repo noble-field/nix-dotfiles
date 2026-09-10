@@ -1,8 +1,8 @@
-
 { inputs, ... }:
 {
   imports = [
     "${inputs.repo-root}/users/ubuntu-server.nix"
+    "${inputs.repo-root}/modules/codex.nix"
   ];
   
   home.file = {

@@ -7,7 +7,7 @@
 
   config = lib.mkIf config.languages.python.enable {
     home.packages = with pkgs; [
-      (python311.withPackages (ps: with ps; [
+      (python314.withPackages (ps: with ps; [
         numpy
         requests
         matplotlib

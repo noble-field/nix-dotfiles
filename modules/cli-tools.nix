@@ -23,10 +23,12 @@
       "--border"
       "--inline-info"
     ];
-    fileWidgetCommand = "rg --files --hidden --follow --glob '!.git/*'";
-    fileWidgetOptions = [
-      "--preview 'bat --color=always --style=header,grid --line-range :100 {}'"
-    ];
+    fileWidget = {
+      command = "rg --files --hidden --follow --glob '!.git/*'";
+      options = [
+        "--preview 'bat --color=always --style=header,grid --line-range :100 {}'"
+      ];
+    };
   };
 
   programs.eza = {
