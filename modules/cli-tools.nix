@@ -7,12 +7,15 @@
     bat
     dust
     duf
+    unzip
     (writeShellApplication {
       name = "clip";
       runtimeInputs = [ coreutils ];
       text = builtins.readFile "${inputs.repo-root}/configs/commands/clip.sh";
     })
   ];
+
+  programs.delta.enable = true;
 
   programs.fzf = {
     enable = true;

@@ -13,8 +13,9 @@
     plugins = [
       {
         name = "fzf-tab";
-        src = pkgs.zsh-fzf-tab;
-        file = "share/fzf-tab/fzf-tab.plugin.zsh";
+        # The script works with both the system zsh and the Nix zsh.
+        src = pkgs.zsh-fzf-tab.src;
+        file = "fzf-tab.plugin.zsh";
       }
     ];
 

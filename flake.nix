@@ -26,6 +26,12 @@
         modules = [ "${inputs.repo-root}/users/starlight.nix"];
       };
 
+      "hokkaido" = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        extraSpecialArgs = { inherit inputs; };
+        modules = [ "${inputs.repo-root}/users/hokkaido.nix"];
+      };
+
     };
   };
 }
