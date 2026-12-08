@@ -1,18 +1,28 @@
 { pkgs, lib, config, ... }:
-
-{
+let
+  cfg = config.languages.python;
+in {
   options.languages = {
     python.enable = lib.mkEnableOption "python environment and LSP";
+    python.package = lib.mkOption {
+      type = lib.types.package;
+      default = pkgs.python314;
+      description = "Python interpreter, for example pkgs.python312 or pkgs.python314. The flake lock pins its exact patch version.";
+    };
+    python.extraPackages = lib.mkOption {
+      type = lib.types.functionTo (lib.types.listOf lib.types.package);
+      default = _: [ ];
+      description = "Additional dependencies from the selected interpreter's package set.";
+    };
   };
 
-  config = lib.mkIf config.languages.python.enable {
-    home.packages = with pkgs; [
-      (python314.withPackages (ps: with ps; [
+  config = lib.mkIf cfg.enable {
+    home.packages = [ (cfg.package.withPackages (ps:
+      (with ps; [
         numpy
         requests
         matplotlib
-      ]))
-    ];
+      ]) ++ cfg.extraPackages ps)) ];
 
     programs.neovim.extraPackages = with pkgs; [
       pyright
