@@ -1,6 +1,13 @@
-{ pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
+  home.sessionVariables.SUDO_EDITOR = "${config.programs.neovim.finalPackage}/bin/nvim";
+
+  # A new zsh can inherit Home Manager's session-loaded flag from an older shell.
+  programs.zsh.envExtra = ''
+    export SUDO_EDITOR=${lib.escapeShellArg config.home.sessionVariables.SUDO_EDITOR}
+  '';
+
   programs.neovim = {
     enable = true;
     defaultEditor = true;
