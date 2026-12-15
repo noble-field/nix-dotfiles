@@ -8,6 +8,7 @@
   imports = [
     "${inputs.repo-root}/modules/common.nix"
     "${inputs.repo-root}/modules/languages.nix"
+    "${inputs.repo-root}/modules/codex.nix"
   ];
 
   languages = {
