@@ -20,6 +20,12 @@
         modules = [ "${inputs.repo-root}/users/ubuntu-server.nix"];
       };
 
+      "management-server" = home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        extraSpecialArgs = { inherit inputs; };
+        modules = [ "${inputs.repo-root}/users/management-server.nix" ];
+      };
+
       "starlight" = home-manager.lib.homeManagerConfiguration {
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = { inherit inputs; };
